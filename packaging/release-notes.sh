@@ -34,7 +34,7 @@ cat <<EOF
 In IINA: **Settings → Plugins → Install**, and enter:
 
 \`\`\`
-RedShadow0111/iina-cast
+TON_COMPTE/iina-cast
 \`\`\`
 
 Install **through IINA**, not by downloading the package below in a browser.

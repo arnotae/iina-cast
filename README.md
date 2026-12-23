@@ -11,7 +11,7 @@ AirPlay, a Chromecast uses Google Cast, and other televisions use DLNA.
 <sub>Demo footage: _Sintel_ © [Blender Foundation](https://durian.blender.org), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).</sub>
 
 ```
-IINA → Settings → Plugins → Install → RedShadow0111/iina-cast
+IINA → Settings → Plugins → Install → TON_COMPTE/iina-cast
 ```
 
 macOS 12+ · Apple TV, Chromecast, or a DLNA television · MIT · everything bundled, nothing downloads at runtime
@@ -55,7 +55,7 @@ matrix.
 
 Install **through IINA**, not by downloading the package in a browser.
 
-IINA → Settings → Plugins → Install → enter `RedShadow0111/iina-cast`
+IINA → Settings → Plugins → Install → enter `TON_COMPTE/iina-cast`
 
 The same slug works in the field at the top of the IINA 1.5 store.
 
@@ -145,7 +145,7 @@ Contributions are welcome. [`CONTRIBUTING.md`](CONTRIBUTING.md) covers the dev
 loop, the test suite, what you can verify without an Apple TV, the branch and
 issue conventions, and the handful of platform constraints that bite everyone
 once. New here? Look for
-[`good first issue`](https://github.com/RedShadow0111/iina-cast/labels/good%20first%20issue).
+[`good first issue`](https://github.com/TON_COMPTE/iina-cast/labels/good%20first%20issue).
 
 Trunk-based: branch off `master`, open a PR back into it, squash-merge; CI's
 `test` gate must pass. The branch names are not a stylistic choice — IINA's

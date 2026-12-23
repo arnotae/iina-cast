@@ -41,7 +41,7 @@ function loadPage() {
 test("the idle button sends to the TV", () => {
   const p = loadPage();
   p.state({ phase: "idle" });
-  assert.equal(p.label.textContent, "На ТВ");
+  assert.equal(p.label.textContent, "Vers la TV");
   p.click();
   assert.deepEqual(p.posted.map(([n]) => n), ["getState", "cast"]);
 });
@@ -49,7 +49,7 @@ test("the idle button sends to the TV", () => {
 test("searching does not cancel, and several TVs are a choice", () => {
   const p = loadPage();
   p.state({ phase: "browsing", devices: [] });
-  assert.equal(p.label.textContent, "Поиск…");
+  assert.equal(p.label.textContent, "Recherche…");
   p.posted.length = 0;
   p.click();
   assert.deepEqual(p.posted, []);
@@ -61,7 +61,7 @@ test("searching does not cancel, and several TVs are a choice", () => {
       { kind: "airplay", name: "Lounge", control: "", host: "" },
     ],
   });
-  assert.equal(p.label.textContent, "Отмена");
+  assert.equal(p.label.textContent, "Annuler");
   assert.equal(p.list.kids.length, 2);
   assert.equal(p.list.kids[0].textContent, "CustomCars (DLNA)");
   assert.equal(p.list.kids[1].textContent, "Lounge (AirPlay)");
@@ -80,7 +80,7 @@ test("searching does not cancel, and several TVs are a choice", () => {
 test("a DLNA playback that has reached the TV can be stopped", () => {
   const p = loadPage();
   p.state({ phase: "ready", mode: "dlna", tv: { pos: 1, paused: false }, dlnaName: "CustomCars" });
-  assert.equal(p.label.textContent, "Стоп");
+  assert.equal(p.label.textContent, "Arrêter");
   p.posted.length = 0;
   p.click();
   assert.deepEqual(p.posted.map(([n]) => n), ["stop"]);

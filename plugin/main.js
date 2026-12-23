@@ -500,7 +500,7 @@ if (typeof iina !== "undefined") {
     // succeeding (exit 0) means the attribute is present, i.e. quarantined.
     var script =
       'for d in "$1"/*/; do' +
-      '  if /usr/bin/grep -qs \'"identifier": *"dev.redshadow.iina-cast"\' "$d/Info.json"; then' +
+      '  if /usr/bin/grep -qs \'"identifier": *"dev.arnaud.iina-cast"\' "$d/Info.json"; then' +
       '    h="$d"bin/airplay-helper; f="$d"bin/ffmpeg;' +
       '    if [ -x "$h" ] && [ -x "$f" ] ' +
       '        && ! /usr/bin/xattr -p com.apple.quarantine "$h" >/dev/null 2>&1 ' +
@@ -621,7 +621,7 @@ if (typeof iina !== "undefined") {
     } else if (!opts.forcePlay && (holdPlayback || !mpv.getFlag("pause"))) {
       if (!mpv.getFlag("pause")) {
         mpv.set("pause", true);
-        if (!opts.quiet) core.osd("Пауза: отправка на телевизор");
+        if (!opts.quiet) core.osd("Pause : envoi vers la TV");
       }
       resumeTogether = true;
       holdPlayback = false;
@@ -651,7 +651,7 @@ if (typeof iina !== "undefined") {
     // seeked to startAt. AirPlay keeps playing into the mirror.
     mirror = newMirror(startAt, !!mpv.getFlag("mute"), startPaused);
     mpv.set("mute", true);
-    if (direct && dlnaName && !opts.quiet) core.osd("На телевизор: " + dlnaName);
+    if (direct && dlnaName && !opts.quiet) core.osd("Envoi vers la TV : " + dlnaName);
 
     resolveBinDir(function (binDir, resolveErr) {
       if (gen !== castGen) return; // superseded by a newer cast or a stop
@@ -833,7 +833,7 @@ if (typeof iina !== "undefined") {
     if (!mpv.getFlag("pause")) {
       mpv.set("pause", true);
       holdPlayback = true;
-      core.osd("Пауза: отправка на телевизор");
+      core.osd("Pause : envoi vers la TV");
     }
     discoverTargets();
   }
@@ -917,7 +917,7 @@ if (typeof iina !== "undefined") {
     if (state.phase !== "ready" && state.phase !== "packaged") return;
     if (state.landedOK === false) {
       state.resumeTogether = false;
-      core.osd("Телевизор не перешёл на текущее место фильма");
+      core.osd("La TV n’a pas rejoint la position actuelle du film");
       return;
     }
     if (!state.playSent) {
@@ -1094,7 +1094,7 @@ if (typeof iina !== "undefined") {
       if (tracksNow && tracksNow.amap !== state.amap &&
           (state.phase === "starting" || state.phase === "ready" || state.phase === "packaged")) {
         var pos = (state.tv && typeof state.tv.pos === "number") ? state.tv.pos : (mpv.getNumber("time-pos") || 0);
-        core.osd("Пауза: смена аудиодорожки");
+        core.osd("Pause : changement de piste audio");
         restartAt(pos, true);
         syncPlayerButton();
         return;

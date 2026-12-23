@@ -961,7 +961,7 @@ test("switching the audio track pauses, syncs to the TV and recasts that track",
   assert.notEqual(args.indexOf("-paused"), -1);
   assert.notEqual(args.indexOf("-remux"), -1);
   assert.equal(stops(p).length, 0);
-  assert.ok(p.osd.some((m) => m.includes("смена аудиодорожки")));
+  assert.ok(p.osd.some((m) => m.includes("changement de piste audio")));
   p.send("getState");
   assert.equal(p.flags.pause, true, "playback stays paused until the user presses play");
   assert.equal(serves(p).length, 2);

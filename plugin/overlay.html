@@ -30,7 +30,7 @@
     <rect x="2.4" y="4" width="19.2" height="12.2" rx="2.2" stroke="currentColor" stroke-width="1.7"/>
     <path d="M8 20.2h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
   </svg>
-  <span id="t">На ТВ</span>
+  <span id="t">Vers la TV</span>
 </button>
 <script>
   var btn = document.getElementById("b");
@@ -86,27 +86,27 @@
     var devices = phase === "browsing" ? (s.devices || []) : [];
     renderDevices(devices);
     choosing = devices.length > 0;
-    var text = "На ТВ";
+    var text = "Vers la TV";
     var busy = false;
-    var title = "На телевизор";
+    var title = "Envoyer vers la TV";
     if (phase === "browsing" && choosing) {
-      text = "Отмена"; busy = false; title = "Несколько телевизоров";
-    } else if (phase === "browsing") { text = "Поиск…"; busy = true; title = "Ищем телевизор"; }
+      text = "Annuler"; busy = false; title = "Plusieurs TV trouvées";
+    } else if (phase === "browsing") { text = "Recherche…"; busy = true; title = "Recherche d’une TV"; }
     else if (phase === "starting") {
       text = Math.round(s.pct || 0) + "%";
       busy = true;
-      title = mode === "dlna" ? "Копируем выбранные дорожки" : "Готовим поток";
+      title = mode === "dlna" ? "Copie des pistes sélectionnées" : "Préparation du flux";
     } else if (phase === "ready" || phase === "packaged") {
       if (mode === "dlna" || mode === "cast") {
-        text = s.tv ? "Стоп" : "Отправка…";
+        text = s.tv ? "Arrêter" : "Envoi…";
         busy = !s.tv;
-        title = s.dlnaName || "Телевизор";
+        title = s.dlnaName || "Téléviseur";
       } else {
         text = "AirPlay";
-        title = "Выберите телевизор в боковой панели";
+        title = "Choisissez la TV dans le panneau latéral";
       }
     } else if (phase === "error") {
-      title = s.msg || "Не удалось отправить";
+      title = s.msg || "Échec de l’envoi";
     }
     label.textContent = text;
     btn.title = title;
@@ -114,7 +114,7 @@
   }
   btn.onclick = function () {
     // A second click during the search or the copy must not cancel it.
-    // Choosing among several TVs can: Отмена drops the list.
+    // Choosing among several TVs can: Annuler drops the list.
     if (phase === "browsing") {
       if (choosing) iina.postMessage("stop", {});
       return;
