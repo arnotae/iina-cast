@@ -126,7 +126,7 @@ ffmpeg_sha256=$(shasum -a 256 "$STAGE/bin/ffmpeg" | cut -d' ' -f1)
 ffmpeg_source_sha256=$source_sha256
 EOF
 
-REPO_URL="https://github.com/TON_COMPTE/iina-cast"
+REPO_URL="https://github.com/arnotae/iina-cast"
 
 cat > "$STAGE/bin/ffmpeg-LICENSE.md" <<EOF
 # FFmpeg

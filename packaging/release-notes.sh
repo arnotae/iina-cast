@@ -34,7 +34,7 @@ cat <<EOF
 In IINA: **Settings → Plugins → Install**, and enter:
 
 \`\`\`
-TON_COMPTE/iina-cast
+arnotae/iina-cast
 \`\`\`
 
 Install **through IINA**, not by downloading the package below in a browser.
